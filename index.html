@@ -3,11 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    
+    <!-- ==========  وسوم الصورة للمشاركة الاجتماعية  ========== -->
+    <meta property="og:title" content="كشف الأسرار - لعبة جماعية مع دردشة" />
+    <meta property="og:description" content="لعبة أرقام جماعية ممتعة: كل لاعب له رقم سري وحاول اكتشاف أرقام الآخرين. تحدى أصدقاءك الآن!" />
+    <meta property="og:image" content="https://i.ibb.co/KcgyFGWj/Rovzce-Px-W58tup-OKMWf31-B-1776975291066-na1fn-L2hvb-WUvd-WJ1bn-R1-L2thc2hm-X2-Fs-X2-Fzcm-Fy-X2dsb2-Jhb-A.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://kashf-asrar.web.app/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="كشف الأسرار - لعبة جماعية" />
+    <meta name="twitter:description" content="تحدى أصدقاءك في لعبة تخمين الأرقام السرية مع دردشة فورية" />
+    <meta name="twitter:image" content="https://i.ibb.co/KcgyFGWj/Rovzce-Px-W58tup-OKMWf31-B-1776975291066-na1fn-L2hvb-WUvd-WJ1bn-R1-L2thc2hm-X2-Fs-X2-Fzcm-Fy-X2dsb2-Jhb-A.webp" />
+    <!-- ==================================================== -->
+
     <title>كشف الأسرار - لعبة جماعية مع دردشة</title>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
     <style>
-        /* جميع الأنماط الأصلية كما هي، مع إزالة الموبايل ثيم توجل */
         :root {
             --bg-gradient-light: linear-gradient(145deg, #f8f9fc, #e9ecef);
             --bg-gradient-dark: linear-gradient(145deg, #1a2f1f, #0a1a0f);
@@ -44,6 +58,15 @@
             background: var(--bg-gradient-dark);
         }
 
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 20px;
+            vertical-align: middle;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
         .join-screen, .game-screen {
             width: 100%;
             max-width: 1300px;
@@ -78,6 +101,11 @@
             background-clip: text;
             color: transparent;
             margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .join-screen p {
@@ -579,16 +607,14 @@
             display: inline-block;
             margin-top: 6px;
         }
-
-        /* إزالة أي عناصر خاصة بالهاتف كانت موجودة */
-        .mobile-theme-toggle {
-            display: none !important;
-        }
     </style>
 </head>
 <body class="light-mode">
     <div id="joinScreen" class="join-screen">
-        <h1>🔢 كشف الأسرار</h1>
+        <h1>
+            <img src="https://i.ibb.co/KcgyFGWj/Rovzce-Px-W58tup-OKMWf31-B-1776975291066-na1fn-L2hvb-WUvd-WJ1bn-R1-L2thc2hm-X2-Fs-X2-Fzcm-Fy-X2dsb2-Jhb-A.webp" alt="شعار كشف الأسرار" class="logo-icon" id="headerLogo">
+            🔢 كشف الأسرار
+        </h1>
         <p>لعبة جماعية - كل لاعب له رقم سري، حاول اكتشاف أرقام الآخرين</p>
         <input type="text" id="playerName" placeholder="اسمك" maxlength="15">
         <button onclick="createRoom()">➕ إنشاء غرفة جديدة</button>
@@ -658,6 +684,7 @@
     </div>
 
     <script>
+        // إعداد Firebase (نفس الإعدادات الأصلية)
         const firebaseConfig = {
             apiKey: "AIzaSyDsXObw9-6YzOUFh_UuI2G5XpRi-lThBfE",
             authDomain: "kashf-asrar.firebaseapp.com",
@@ -711,7 +738,7 @@
                     if (permission === "granted") {
                         new Notification("🔔 إشعارات اللعبة", {
                             body: "ستصلك إشعارات عند انضمام لاعبين جدد.",
-                            icon: "https://cdn-icons-png.flaticon.com/512/1800/1800999.png"
+                            icon: "https://i.ibb.co/KcgyFGWj/Rovzce-Px-W58tup-OKMWf31-B-1776975291066-na1fn-L2hvb-WUvd-WJ1bn-R1-L2thc2hm-X2-Fs-X2-Fzcm-Fy-X2dsb2-Jhb-A.webp"
                         });
                     }
                 });
@@ -721,7 +748,7 @@
         function showBrowserNotification(title, body) {
             if (!("Notification" in window)) return;
             if (Notification.permission === "granted") {
-                new Notification(title, { body, icon: "https://cdn-icons-png.flaticon.com/512/1800/1800999.png" });
+                new Notification(title, { body, icon: "https://i.ibb.co/KcgyFGWj/Rovzce-Px-W58tup-OKMWf31-B-1776975291066-na1fn-L2hvb-WUvd-WJ1bn-R1-L2thc2hm-X2-Fs-X2-Fzcm-Fy-X2dsb2-Jhb-A.webp" });
             }
         }
 
@@ -782,11 +809,9 @@
             lastPlayerCount = playerCount;
         }
 
-        // إصلاح الدردشة: استخدام on('child_added') مع التأكد من بدء المستمع فوراً
         function subscribeToChat(room) {
             if (chatListener) chatListener.off();
             const chatRef = db.ref(`rooms/${room}/messages`);
-            // استخدام child_added لالتقاط أي رسالة جديدة فوراً، يعمل للمستضيف والمنضمين
             chatListener = chatRef.on('child_added', (snapshot) => {
                 const msg = snapshot.val();
                 if (msg) {
@@ -846,7 +871,6 @@
                 window.history.pushState({}, '', newUrl);
                 
                 subscribeToRoom(roomCode);
-                // ربط الدردشة فوراً بعد حفظ الغرفة
                 subscribeToChat(roomCode);
                 
                 refreshUIFromData(roomData);
